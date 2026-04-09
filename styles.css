@@ -1,0 +1,215 @@
+/*
+    Estilos globales del sitio.
+    Aqui se define la base visual del documento completo.
+*/
+body {
+        /* Tipo de letra base para todo el HTML */
+    font-family: Arial, sans-serif;
+        /* Quita el margen por defecto del navegador */
+    margin: 0;
+        /* Color de texto principal */
+    color: #171b2f;
+}
+
+/*
+    .login se vincula con <div class="login"> en el HTML.
+    Crea el layout de dos columnas para panel izquierdo y derecho.
+*/
+.login {
+        /* Ocupa todo el ancho disponible */
+    width: 100%;
+        /* Ocupa como minimo toda la altura de la pantalla */
+    min-height: 100vh;
+        /* Activa layout de grilla */
+    display: grid;
+        /* Dos columnas del mismo tamano */
+    grid-template-columns: 1fr 1fr;
+}
+
+/*
+    .left se vincula con <div class="left">.
+    Es el panel azul con el nombre de la marca.
+*/
+.left {
+        /* Color de fondo del panel izquierdo */
+    background: #0964ea;
+        /* Flex para centrar contenido */
+    display: flex;
+        /* Centrado vertical */
+    align-items: center;
+        /* Centrado horizontal */
+    justify-content: center;
+        /* Espacio interno para respirar */
+    padding: 32px;
+}
+
+/*
+    .left h1 se vincula con el <h1> que esta dentro de .left.
+    Solo afecta ese titulo.
+*/
+.left h1 {
+        /* Quita margen por defecto del titulo */
+    margin: 0;
+        /* Texto blanco para contrastar con fondo azul */
+    color: white;
+        /* Tamano grande para marca principal */
+    font-size: 56px;
+}
+
+/*
+    .right se vincula con <div class="right">.
+    Aloja el formulario y lo centra.
+*/
+.right {
+        /* Flex para centrar la caja */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+        /* Espacio interno de la columna */
+    padding: 32px;
+}
+
+/*
+    .box se vincula con <div class="box">.
+    Limita el ancho para que el formulario no quede demasiado ancho.
+*/
+.box {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Titulo principal dentro de la caja del formulario */
+.box h2 {
+    margin: 0 0 10px;
+    font-size: 40px;
+    font-weight: 500;
+}
+
+/* Resalta solo la palabra dentro de <strong> en el h2 */
+.box h2 strong {
+    font-weight: 700;
+}
+
+/*
+    .box > p apunta al parrafo directo dentro de .box
+    (no al parrafo de .signup que tiene su propia clase).
+*/
+.box > p {
+    margin: 0 0 28px;
+    color: #6f7488;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Formulario en columna para apilar label, input y boton */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo general de todas las etiquetas <label> del formulario */
+label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #30364f;
+    margin-top: 8px;
+    margin-bottom: 6px;
+}
+
+/* Estilo general de todos los inputs del formulario */
+input {
+    height: 48px;
+    border: 1px solid #ebedf3;
+    background: #e5e5f0;
+    border-radius: 12px;
+    width: 100%;
+    padding: 0 14px;
+    font-size: 15px;
+    color: #171b2f;
+}
+
+/*
+    .forgot se vincula con <a class="forgot">.
+    Coloca el enlace de recuperar contrasena alineado a la derecha.
+*/
+.forgot {
+    margin-top: 8px;
+    margin-bottom: 16px;
+    text-align: right;
+    font-size: 14px;
+    color: #3d70bc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Efecto hover para enlace forgot y enlace signup */
+.forgot:hover,
+.signup a:hover {
+    text-decoration: underline;
+}
+
+/* Estilo base del boton de enviar formulario */
+button {
+    border: 0;
+    height: 52px;
+    border-radius: 13px;
+    background: #005fde;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Cambio visual al pasar el mouse sobre el boton */
+button:hover {
+    background: #5b93e19b;
+    color: black;
+}
+
+/*
+  .signup se vincula con <p class="signup">.
+  Es el texto de registro que va al final.
+*/
+.signup {
+    margin: 20px 0 0;
+    text-align: center;
+    color: #8e94a6;
+    font-size: 14px;
+}
+
+/* Estilo del enlace interno de signup */
+.signup a {
+    color: #2b64b9;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/*
+  Primer ajuste responsive: en pantallas medianas o pequenas.
+  Se oculta el panel izquierdo y queda solo el formulario.
+*/
+@media (max-width: 900px) {
+    /* Una sola columna */
+    .login {
+        grid-template-columns: 1fr;
+    }
+
+    /* Oculta panel azul en movil/tablet */
+    .left {
+        display: none;
+    }
+
+    /* Reduce padding para aprovechar mejor el espacio */
+    .right {
+        padding: 24px 16px;
+    }
+}
+
+/* Segundo ajuste responsive para pantallas muy pequenas */
+@media (max-width: 460px) {
+    /* Ajuste fino del padding lateral */
+    .right {
+        padding: 20px 14px;
+    }
+}

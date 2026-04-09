@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Define que este documento usa HTML5 -->
+<html lang="en">
+<head>
+    <!-- Configuracion basica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminExpress Login</title>
+
+    <!-- Vinculo con el archivo CSS: todas las clases de este HTML se estilizan en styles.css -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Contenedor principal del login. Se conecta con la clase .login en CSS -->
+    <div class="login">
+        <!-- Columna izquierda (panel azul). Se conecta con .left -->
+        <div class="left">
+            <!-- Titulo de marca. Se conecta con .left h1 -->
+            <h1>AdminExpress</h1>
+        </div>
+
+        <!-- Columna derecha del formulario. Se conecta con .right -->
+        <div class="right">
+            <!-- Caja que limita el ancho del contenido. Se conecta con .box -->
+            <div class="box">
+                <!-- Titulo principal. Se conecta con .box h2 y .box h2 strong -->
+                <h2>Let's <strong>Sign In</strong> 👇</h2>
+
+                <!-- Texto descriptivo del formulario. Se conecta con .box > p -->
+                <p>Hey. Enter your details to get sign <br>in to your account.</p>
+                
+                <!-- Formulario de login: action="#" evita enviar a un servidor real por ahora -->
+                <form action="#" method="post">
+                    <!-- Label vinculado con el input de email por for="email" e id="email" -->
+                    <label for="email">Email</label>
+                    <!-- Campo de email. Usa estilos generales del selector input en CSS -->
+                    <input type="email" id="email" name="email" placeholder="✉️ Enter Email" required>
+
+                    <!-- Label vinculado con el input de password por for="password" e id="password" -->
+                    <label for="password">Password</label>
+                    <!-- Campo de contrasena. type="password" oculta caracteres al escribir -->
+                    <input type="password" id="password" name="password" placeholder="🔒 Enter Password                     
+                                👁️‍🗨️" required>
+
+                    <!-- Enlace de recuperacion. Se conecta con la clase .forgot -->
+                    <a class="forgot" href="#">Forgot password?</a>
+
+                    <!-- Boton de envio del formulario. Se conecta con button y button:hover -->
+                    <button type="submit">Sign In</button>
+                </form>
+
+                <!-- Texto inferior de registro. Se conecta con .signup y .signup a -->
+                <p class="signup">Don't have an account? <a>Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
